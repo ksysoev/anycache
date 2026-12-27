@@ -26,6 +26,9 @@ jobs:
         run: go version
       - name: Code Lint
         uses: golangci/golangci-lint-action@v9
+        with:
+          # 2.16.0 flags the existing nolint:unparam directives as unused
+          version: v2.15.0
       - name: Build
         run: go build -v ./...
       - name: Test
